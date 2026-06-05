@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚠️ Professor D0WLH</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; color: #0f0; font-family: sans-serif; min-height: 100vh; text-align: center; padding: 20px; }
+.glitch { font-size: 2.5rem; font-weight: 900; color: #0f0; text-shadow: 2px 0 #f00, -2px 0 #00f; animation: glitch 1s infinite; }
+@keyframes glitch { 0%,100%{transform:translate(0)} 20%{transform:translate(-2px,2px)} 40%{transform:translate(2px,-2px)} 60%{transform:translate(-1px,1px)} 80%{transform:translate(1px,-1px)} }
+.warning-badge { display: inline-block; background: #f00; color: #fff; padding: 8px 20px; border-radius: 4px; font-weight: 900; margin-bottom: 15px; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+.terminal { background: rgba(0,20,0,.9); border: 2px solid #0f0; border-radius: 8px; padding: 20px; margin: 20px 0; box-shadow: 0 0 20px rgba(0,255,0,.2); }
+.success-message { background: rgba(255,0,0,.1); border: 2px solid #f00; border-radius: 8px; padding: 20px; margin: 20px 0; animation: borderPulse 2s infinite; }
+@keyframes borderPulse { 0%,100%{box-shadow:0 0 10px rgba(255,0,0,.3)} 50%{box-shadow:0 0 30px rgba(255,0,0,.6)} }
+.hacker-name { font-size: 1.3rem; color: #0f0; text-shadow: 0 0 15px rgba(0,255,0,.8); letter-spacing: 2px; margin-top: 10px; }
+.hidden { display: none; }
+.fade-in { animation: fadeIn 1s ease-in; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.btn { display: inline-block; padding: 12px 30px; background: #25d366; color: #fff; text-decoration: none; font-weight: 700; font-size: 1rem; border-radius: 8px; margin: 8px; }
+</style>
+</head>
+<body>
+<div class="warning-badge">⚠️ تنبيه أمني</div>
+<h1 class="glitch">SYSTEM BREACHED</h1>
+<div style="font-size: 3rem; margin: 15px 0">💀</div>
+<div class="terminal">
+<div id="terminal-text" style="font-family: monospace; font-size: 1rem; line-height: 2; text-align: right; min-height: 120px"></div>
+</div>
+<div class="success-message hidden" id="success">
+<h2 style="color: #f33; font-size: 1.8rem">🎉 مبروووك!</h2>
+<p style="color: #f66; font-size: 1.1rem">تم اختراقك بنجاح من قبل</p>
+<div class="hacker-name">Professor D0WLH</div>
+<p style="margin-top: 10px; color: #0f0; font-size: 0.9rem">بياناتك الآن في أمان تام... أو هكذا نظن! 😈</p>
+</div>
+<div style="margin-top: 20px">
+<a href="https://wa.me/?text=⚠️%20تم%20اختراق%20جهازك!" class="btn">📱 مشاركة عبر واتساب</a>
+</div>
+<div style="margin-top: 30px; color: #0a0; font-size: 0.8rem">
+<p>Professor D0WLH © 2024 | للمزح فقط</p>
+</div>
+<script>
+const msgs = ["جاري تحليل النظام...","تم العثور على ثغرة أمنية...","جاري استغلال الثغرة...","تم تجاوز جدار الحماية...","جاري تحميل البيانات...","تم الوصول إلى الملفات الشخصية...","جاري فك تشفير كلمات المرور...","تم اختراق النظام بنجاح!","Professor D0WLH was here..."];
+let i = 0, j = 0, txt = document.getElementById("terminal-text");
+function type() {
+  if (i < msgs.length) {
+    if (j < msgs[i].length) {
+      txt.innerHTML += msgs[i][j];
+      j++;
+      setTimeout(type, 10);
+    } else {
+      txt.innerHTML += "<br><br>";
+      i++;
+      j = 0;
+      setTimeout(type, 30);
+    }
+  } else {
+    document.getElementById("success").classList.remove("hidden");
+    document.getElementById("success").classList.add("fade-in");
+  }
+}
+setTimeout(type, 100);
+</script>
+</body>
+</html>
